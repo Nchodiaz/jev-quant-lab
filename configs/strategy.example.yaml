@@ -1,0 +1,33 @@
+name: pmh_breakout_low_dilution_v1
+version: 1
+universe: runners_20pct_1m_event_driven
+side: long
+entry:
+  window: {start_et: "09:30:00", end_et: "10:00:00"}
+  all:
+    - {feature: move_from_prev_close_pct, op: between, value: [40, 120]}
+    - {feature: pm_volume_rotation, op: between, value: [1.0, 4.0]}
+    - {feature: jev_dilution_risk, op: lt, value: 0.35}
+  trigger:
+    kind: cross_above
+    lhs: close
+    rhs: pm_high
+    confirmation:
+      - {feature: volume_ratio_1m_vs_20m_median, op: gt, value: 1.5}
+  price: next_bar_open
+exit:
+  stop: {kind: percent, value: 5.0}
+  target: {kind: rr, value: 2.0}
+  time_exit_et: "11:30:00"
+execution:
+  slippage_bps: 10
+  commission_per_share: 0.003
+  max_position_usd: 10000
+validation:
+  min_trades: 100
+  discovery_start: 2024-01-01
+  discovery_end: 2025-06-30
+  validation_start: 2025-07-01
+  validation_end: 2025-12-31
+  holdout_start: 2026-01-01
+  holdout_end: 2026-12-31

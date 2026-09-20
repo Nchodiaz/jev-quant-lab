@@ -1,0 +1,72 @@
+{
+  "properties": {
+    "experiment_id": {
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "hypothesis_id": {
+      "title": "Hypothesis Id",
+      "type": "string"
+    },
+    "strategy_name": {
+      "title": "Strategy Name",
+      "type": "string"
+    },
+    "sample": {
+      "title": "Sample",
+      "type": "string"
+    },
+    "trades": {
+      "title": "Trades",
+      "type": "integer"
+    },
+    "win_rate": {
+      "title": "Win Rate",
+      "type": "number"
+    },
+    "profit_factor": {
+      "title": "Profit Factor",
+      "type": "number"
+    },
+    "expectancy_r": {
+      "title": "Expectancy R",
+      "type": "number"
+    },
+    "max_drawdown_r": {
+      "title": "Max Drawdown R",
+      "type": "number"
+    },
+    "stability_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stability Score"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "experiment_id",
+    "hypothesis_id",
+    "strategy_name",
+    "sample",
+    "trades",
+    "win_rate",
+    "profit_factor",
+    "expectancy_r",
+    "max_drawdown_r"
+  ],
+  "title": "ExperimentResult",
+  "type": "object"
+}

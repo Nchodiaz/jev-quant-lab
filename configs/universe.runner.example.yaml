@@ -1,0 +1,29 @@
+name: runners_20pct_1m_200mcap_030_20_event_driven
+start_date: 2025-01-01
+end_date: 2025-12-31
+kind: runner_events
+filters:
+  mode: runner
+  security_types: [CS, ADR]
+  exchanges: [XNAS, XNYS, XASE]
+  min_price: 0.30
+  max_price: 20.00
+  min_move_from_prev_close_pct: 20.0
+  min_cumulative_volume: 1000000
+  cumulative_volume_operator: gt
+  scan_start_et: "04:00:00"
+  scan_end_et: "20:00:00"
+  qualification_price_field: high
+  min_market_cap: null
+  max_market_cap: 200000000
+  market_cap_upper_operator: lt
+  active_only: false
+policy:
+  mode: runner
+  membership: first_qualification_sticky
+  source_resolution: 1m
+  minute_bar_eligibility_rule: completed_bar_end
+  strategy_may_trade_before_eligibility: false
+metadata_policy:
+  point_in_time: true
+  allow_missing_market_cap: false

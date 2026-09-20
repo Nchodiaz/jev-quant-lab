@@ -1,0 +1,63 @@
+{
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "dtype": {
+      "title": "Dtype",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "grain": {
+      "enum": [
+        "event",
+        "minute",
+        "daily",
+        "fundamental",
+        "catalyst",
+        "market"
+      ],
+      "title": "Grain",
+      "type": "string"
+    },
+    "lookback": {
+      "title": "Lookback",
+      "type": "string"
+    },
+    "available_at": {
+      "title": "Available At",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "formula_version": {
+      "default": "v1",
+      "title": "Formula Version",
+      "type": "string"
+    },
+    "point_in_time_safe": {
+      "default": true,
+      "title": "Point In Time Safe",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "name",
+    "dtype",
+    "description",
+    "grain",
+    "lookback",
+    "available_at"
+  ],
+  "title": "FeatureDefinition",
+  "type": "object"
+}

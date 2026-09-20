@@ -1,0 +1,405 @@
+{
+  "$defs": {
+    "GapperFilters": {
+      "properties": {
+        "security_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Security Types",
+          "type": "array"
+        },
+        "exchanges": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exchanges",
+          "type": "array"
+        },
+        "min_price": {
+          "default": 0.3,
+          "title": "Min Price",
+          "type": "number"
+        },
+        "max_price": {
+          "default": 20.0,
+          "title": "Max Price",
+          "type": "number"
+        },
+        "min_market_cap": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Market Cap"
+        },
+        "max_market_cap": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 200000000,
+          "title": "Max Market Cap"
+        },
+        "market_cap_upper_operator": {
+          "default": "lt",
+          "enum": [
+            "lt",
+            "lte"
+          ],
+          "title": "Market Cap Upper Operator",
+          "type": "string"
+        },
+        "active_only": {
+          "default": false,
+          "title": "Active Only",
+          "type": "boolean"
+        },
+        "mode": {
+          "const": "gapper",
+          "default": "gapper",
+          "title": "Mode",
+          "type": "string"
+        },
+        "gap_direction": {
+          "default": "positive",
+          "enum": [
+            "positive",
+            "negative",
+            "both"
+          ],
+          "title": "Gap Direction",
+          "type": "string"
+        },
+        "min_rth_open_gap_pct": {
+          "default": 20.0,
+          "title": "Min Rth Open Gap Pct",
+          "type": "number"
+        },
+        "min_preopen_cumulative_volume": {
+          "default": 1000000,
+          "title": "Min Preopen Cumulative Volume",
+          "type": "integer"
+        },
+        "preopen_volume_operator": {
+          "default": "gt",
+          "enum": [
+            "gt",
+            "gte"
+          ],
+          "title": "Preopen Volume Operator",
+          "type": "string"
+        },
+        "premarket_start_et": {
+          "default": "04:00:00",
+          "format": "time",
+          "title": "Premarket Start Et",
+          "type": "string"
+        },
+        "rth_open_et": {
+          "default": "09:30:00",
+          "format": "time",
+          "title": "Rth Open Et",
+          "type": "string"
+        }
+      },
+      "title": "GapperFilters",
+      "type": "object"
+    },
+    "GapperPolicy": {
+      "properties": {
+        "mode": {
+          "const": "gapper",
+          "default": "gapper",
+          "title": "Mode",
+          "type": "string"
+        },
+        "membership": {
+          "const": "rth_open_sticky",
+          "default": "rth_open_sticky",
+          "title": "Membership",
+          "type": "string"
+        },
+        "source_resolution": {
+          "default": "1m",
+          "enum": [
+            "1m",
+            "tick"
+          ],
+          "title": "Source Resolution",
+          "type": "string"
+        },
+        "official_open_definition": {
+          "const": "first_rth_trade",
+          "default": "first_rth_trade",
+          "title": "Official Open Definition",
+          "type": "string"
+        },
+        "strategy_may_trade_before_eligibility": {
+          "default": false,
+          "title": "Strategy May Trade Before Eligibility",
+          "type": "boolean"
+        },
+        "minute_backtest_first_signal_rule": {
+          "const": "next_executable_timestamp",
+          "default": "next_executable_timestamp",
+          "title": "Minute Backtest First Signal Rule",
+          "type": "string"
+        }
+      },
+      "title": "GapperPolicy",
+      "type": "object"
+    },
+    "MetadataPolicy": {
+      "properties": {
+        "point_in_time": {
+          "default": true,
+          "title": "Point In Time",
+          "type": "boolean"
+        },
+        "allow_missing_market_cap": {
+          "default": false,
+          "title": "Allow Missing Market Cap",
+          "type": "boolean"
+        }
+      },
+      "title": "MetadataPolicy",
+      "type": "object"
+    },
+    "RunnerFilters": {
+      "properties": {
+        "security_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Security Types",
+          "type": "array"
+        },
+        "exchanges": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exchanges",
+          "type": "array"
+        },
+        "min_price": {
+          "default": 0.3,
+          "title": "Min Price",
+          "type": "number"
+        },
+        "max_price": {
+          "default": 20.0,
+          "title": "Max Price",
+          "type": "number"
+        },
+        "min_market_cap": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Market Cap"
+        },
+        "max_market_cap": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 200000000,
+          "title": "Max Market Cap"
+        },
+        "market_cap_upper_operator": {
+          "default": "lt",
+          "enum": [
+            "lt",
+            "lte"
+          ],
+          "title": "Market Cap Upper Operator",
+          "type": "string"
+        },
+        "active_only": {
+          "default": false,
+          "title": "Active Only",
+          "type": "boolean"
+        },
+        "mode": {
+          "const": "runner",
+          "default": "runner",
+          "title": "Mode",
+          "type": "string"
+        },
+        "min_move_from_prev_close_pct": {
+          "default": 20.0,
+          "title": "Min Move From Prev Close Pct",
+          "type": "number"
+        },
+        "min_cumulative_volume": {
+          "default": 1000000,
+          "title": "Min Cumulative Volume",
+          "type": "integer"
+        },
+        "cumulative_volume_operator": {
+          "default": "gt",
+          "enum": [
+            "gt",
+            "gte"
+          ],
+          "title": "Cumulative Volume Operator",
+          "type": "string"
+        },
+        "scan_start_et": {
+          "default": "04:00:00",
+          "format": "time",
+          "title": "Scan Start Et",
+          "type": "string"
+        },
+        "scan_end_et": {
+          "default": "20:00:00",
+          "format": "time",
+          "title": "Scan End Et",
+          "type": "string"
+        },
+        "qualification_price_field": {
+          "default": "high",
+          "enum": [
+            "high",
+            "close"
+          ],
+          "title": "Qualification Price Field",
+          "type": "string"
+        }
+      },
+      "title": "RunnerFilters",
+      "type": "object"
+    },
+    "RunnerPolicy": {
+      "properties": {
+        "mode": {
+          "const": "runner",
+          "default": "runner",
+          "title": "Mode",
+          "type": "string"
+        },
+        "membership": {
+          "default": "first_qualification_sticky",
+          "enum": [
+            "first_qualification_sticky",
+            "dynamic"
+          ],
+          "title": "Membership",
+          "type": "string"
+        },
+        "source_resolution": {
+          "default": "1m",
+          "enum": [
+            "1m",
+            "tick"
+          ],
+          "title": "Source Resolution",
+          "type": "string"
+        },
+        "minute_bar_eligibility_rule": {
+          "const": "completed_bar_end",
+          "default": "completed_bar_end",
+          "title": "Minute Bar Eligibility Rule",
+          "type": "string"
+        },
+        "strategy_may_trade_before_eligibility": {
+          "default": false,
+          "title": "Strategy May Trade Before Eligibility",
+          "type": "boolean"
+        }
+      },
+      "title": "RunnerPolicy",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "start_date": {
+      "format": "date",
+      "title": "Start Date",
+      "type": "string"
+    },
+    "end_date": {
+      "format": "date",
+      "title": "End Date",
+      "type": "string"
+    },
+    "kind": {
+      "default": "runner_events",
+      "enum": [
+        "runner_events",
+        "gapper_events"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "filters": {
+      "discriminator": {
+        "mapping": {
+          "gapper": "#/$defs/GapperFilters",
+          "runner": "#/$defs/RunnerFilters"
+        },
+        "propertyName": "mode"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RunnerFilters"
+        },
+        {
+          "$ref": "#/$defs/GapperFilters"
+        }
+      ],
+      "title": "Filters"
+    },
+    "policy": {
+      "discriminator": {
+        "mapping": {
+          "gapper": "#/$defs/GapperPolicy",
+          "runner": "#/$defs/RunnerPolicy"
+        },
+        "propertyName": "mode"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/RunnerPolicy"
+        },
+        {
+          "$ref": "#/$defs/GapperPolicy"
+        }
+      ],
+      "title": "Policy"
+    },
+    "metadata_policy": {
+      "$ref": "#/$defs/MetadataPolicy"
+    }
+  },
+  "required": [
+    "name",
+    "start_date",
+    "end_date"
+  ],
+  "title": "UniverseSpec",
+  "type": "object"
+}

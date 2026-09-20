@@ -1,0 +1,384 @@
+{
+  "$defs": {
+    "Condition": {
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "op": {
+          "$ref": "#/$defs/Operator"
+        },
+        "value": {
+          "title": "Value"
+        }
+      },
+      "required": [
+        "feature",
+        "op",
+        "value"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "EntrySpec": {
+      "properties": {
+        "window": {
+          "$ref": "#/$defs/TimeWindow"
+        },
+        "all": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "All",
+          "type": "array"
+        },
+        "any": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Any",
+          "type": "array"
+        },
+        "trigger": {
+          "$ref": "#/$defs/Trigger"
+        },
+        "price": {
+          "default": "next_bar_open",
+          "enum": [
+            "signal_close",
+            "next_bar_open"
+          ],
+          "title": "Price",
+          "type": "string"
+        }
+      },
+      "required": [
+        "window",
+        "trigger"
+      ],
+      "title": "EntrySpec",
+      "type": "object"
+    },
+    "ExecutionSpec": {
+      "properties": {
+        "slippage_bps": {
+          "default": 0.0,
+          "title": "Slippage Bps",
+          "type": "number"
+        },
+        "commission_per_share": {
+          "default": 0.0,
+          "title": "Commission Per Share",
+          "type": "number"
+        },
+        "locate_cost_per_share": {
+          "default": 0.0,
+          "title": "Locate Cost Per Share",
+          "type": "number"
+        },
+        "max_position_usd": {
+          "default": 10000,
+          "title": "Max Position Usd",
+          "type": "number"
+        },
+        "same_bar_policy": {
+          "default": "worst_case",
+          "enum": [
+            "stop_first",
+            "target_first",
+            "worst_case",
+            "skip"
+          ],
+          "title": "Same Bar Policy",
+          "type": "string"
+        }
+      },
+      "title": "ExecutionSpec",
+      "type": "object"
+    },
+    "ExitSpec": {
+      "properties": {
+        "stop": {
+          "$ref": "#/$defs/StopSpec"
+        },
+        "target": {
+          "$ref": "#/$defs/TargetSpec"
+        },
+        "time_exit_et": {
+          "anyOf": [
+            {
+              "format": "time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Exit Et"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Conditions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stop",
+        "target"
+      ],
+      "title": "ExitSpec",
+      "type": "object"
+    },
+    "Operator": {
+      "enum": [
+        "gt",
+        "gte",
+        "lt",
+        "lte",
+        "eq",
+        "ne",
+        "between",
+        "in"
+      ],
+      "title": "Operator",
+      "type": "string"
+    },
+    "Side": {
+      "enum": [
+        "long",
+        "short"
+      ],
+      "title": "Side",
+      "type": "string"
+    },
+    "StopSpec": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "percent",
+            "atr",
+            "structure",
+            "fixed_cents"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "title": "StopSpec",
+      "type": "object"
+    },
+    "TargetSpec": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "percent",
+            "rr",
+            "structure",
+            "fixed_cents"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "title": "TargetSpec",
+      "type": "object"
+    },
+    "TimeWindow": {
+      "properties": {
+        "start_et": {
+          "format": "time",
+          "title": "Start Et",
+          "type": "string"
+        },
+        "end_et": {
+          "format": "time",
+          "title": "End Et",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_et",
+        "end_et"
+      ],
+      "title": "TimeWindow",
+      "type": "object"
+    },
+    "Trigger": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "cross_above",
+            "cross_below",
+            "close_above",
+            "close_below",
+            "reclaim",
+            "reject",
+            "breakout",
+            "breakdown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lhs": {
+          "title": "Lhs",
+          "type": "string"
+        },
+        "rhs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rhs"
+        },
+        "confirmation": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Confirmation",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "lhs",
+        "rhs"
+      ],
+      "title": "Trigger",
+      "type": "object"
+    },
+    "ValidationSpec": {
+      "properties": {
+        "min_trades": {
+          "default": 100,
+          "title": "Min Trades",
+          "type": "integer"
+        },
+        "discovery_start": {
+          "format": "date",
+          "title": "Discovery Start",
+          "type": "string"
+        },
+        "discovery_end": {
+          "format": "date",
+          "title": "Discovery End",
+          "type": "string"
+        },
+        "validation_start": {
+          "format": "date",
+          "title": "Validation Start",
+          "type": "string"
+        },
+        "validation_end": {
+          "format": "date",
+          "title": "Validation End",
+          "type": "string"
+        },
+        "holdout_start": {
+          "format": "date",
+          "title": "Holdout Start",
+          "type": "string"
+        },
+        "holdout_end": {
+          "format": "date",
+          "title": "Holdout End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "discovery_start",
+        "discovery_end",
+        "validation_start",
+        "validation_end",
+        "holdout_start",
+        "holdout_end"
+      ],
+      "title": "ValidationSpec",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "universe": {
+      "title": "Universe",
+      "type": "string"
+    },
+    "side": {
+      "$ref": "#/$defs/Side"
+    },
+    "entry": {
+      "$ref": "#/$defs/EntrySpec"
+    },
+    "exit": {
+      "$ref": "#/$defs/ExitSpec"
+    },
+    "execution": {
+      "$ref": "#/$defs/ExecutionSpec"
+    },
+    "validation": {
+      "$ref": "#/$defs/ValidationSpec"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "universe",
+    "side",
+    "entry",
+    "exit",
+    "validation"
+  ],
+  "title": "StrategySpec",
+  "type": "object"
+}

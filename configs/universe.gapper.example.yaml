@@ -1,0 +1,30 @@
+name: gappers_20pct_1m_preopen_200mcap_030_20
+start_date: 2025-01-01
+end_date: 2025-12-31
+kind: gapper_events
+filters:
+  mode: gapper
+  security_types: [CS, ADR]
+  exchanges: [XNAS, XNYS, XASE]
+  min_price: 0.30
+  max_price: 20.00
+  gap_direction: positive
+  min_rth_open_gap_pct: 20.0
+  min_preopen_cumulative_volume: 1000000
+  preopen_volume_operator: gt
+  premarket_start_et: "04:00:00"
+  rth_open_et: "09:30:00"
+  min_market_cap: null
+  max_market_cap: 200000000
+  market_cap_upper_operator: lt
+  active_only: false
+policy:
+  mode: gapper
+  membership: rth_open_sticky
+  source_resolution: 1m
+  official_open_definition: first_rth_trade
+  strategy_may_trade_before_eligibility: false
+  minute_backtest_first_signal_rule: next_executable_timestamp
+metadata_policy:
+  point_in_time: true
+  allow_missing_market_cap: false

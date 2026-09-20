@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "StrategyTemplate": {
+      "enum": [
+        "breakout",
+        "breakdown",
+        "reclaim",
+        "rejection",
+        "momentum",
+        "mean_reversion",
+        "fade",
+        "time_window"
+      ],
+      "title": "StrategyTemplate",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "universe_name": {
+      "title": "Universe Name",
+      "type": "string"
+    },
+    "template": {
+      "$ref": "#/$defs/StrategyTemplate"
+    },
+    "side": {
+      "title": "Side",
+      "type": "string"
+    },
+    "feature_families": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Feature Families",
+      "type": "array"
+    },
+    "rationale_code": {
+      "title": "Rationale Code",
+      "type": "string"
+    },
+    "parent_experiment_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Parent Experiment Ids",
+      "type": "array"
+    },
+    "status": {
+      "default": "proposed",
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "universe_name",
+    "template",
+    "side",
+    "feature_families",
+    "rationale_code"
+  ],
+  "title": "ResearchHypothesis",
+  "type": "object"
+}

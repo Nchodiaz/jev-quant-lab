@@ -1,0 +1,72 @@
+{
+  "description": "A deterministic point-in-time feature request.\n\nJev/research code may request only registered feature names. The Feature Service\nremains responsible for availability checks, mathematics and provenance.",
+  "properties": {
+    "feature": {
+      "title": "Feature",
+      "type": "string"
+    },
+    "ticker": {
+      "title": "Ticker",
+      "type": "string"
+    },
+    "as_of_utc": {
+      "format": "date-time",
+      "title": "As Of Utc",
+      "type": "string"
+    },
+    "params": {
+      "additionalProperties": true,
+      "title": "Params",
+      "type": "object"
+    },
+    "timeframe": {
+      "default": "1m",
+      "title": "Timeframe",
+      "type": "string"
+    },
+    "session_scope": {
+      "default": "auto",
+      "enum": [
+        "extended",
+        "premarket",
+        "rth",
+        "afterhours",
+        "daily",
+        "auto"
+      ],
+      "title": "Session Scope",
+      "type": "string"
+    },
+    "universe_event_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Universe Event Id"
+    },
+    "requested_by": {
+      "default": "research_engine",
+      "enum": [
+        "ui",
+        "research_engine",
+        "jev",
+        "backtest",
+        "test"
+      ],
+      "title": "Requested By",
+      "type": "string"
+    }
+  },
+  "required": [
+    "feature",
+    "ticker",
+    "as_of_utc"
+  ],
+  "title": "FeatureRequest",
+  "type": "object"
+}
