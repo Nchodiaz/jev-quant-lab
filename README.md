@@ -157,6 +157,6 @@ See `SETUP_WINDOWS.md` for the Windows starter.
 
 ## Portfolio context
 
-**Ignacio Díaz Guidet** — Junior Data Analyst · Python · SQL · data quality
+**Ignacio Díaz Guidet** — Data Analyst · Python · SQL · data quality
 
 [LinkedIn](https://www.linkedin.com/in/nachodiazg/) · [Portfolio](https://github.com/Nchodiaz)
