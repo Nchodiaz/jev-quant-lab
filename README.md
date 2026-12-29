@@ -1,7 +1,7 @@
 # Jev Quant Lab v0.5
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-74%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-78%20passing-2ea44f)
 
 Localhost quantitative research laboratory for point-in-time Small-Cap research with Massive data and a future Jev-guided research loop.
 
@@ -119,6 +119,9 @@ batch; incomplete features and future horizons remain explicit skipped records.
 
 ## Verification
 
+Audit on 29 December 2026: 78 automated tests passed and Ruff reported no lint errors. The test run did not require a live market-data account; SOCKS proxy environments may need the optional `httpx[socks]` dependency.
+
+
 ```powershell
 pytest -q
 ruff check .
@@ -151,3 +154,9 @@ experiment records the matrix version and output hash and confirms that bars, fe
 targets were not recalculated.
 
 See `SETUP_WINDOWS.md` for the Windows starter.
+
+## Portfolio context
+
+**Ignacio Díaz Guidet** — Junior Data Analyst · Python · SQL · data quality
+
+[LinkedIn](https://www.linkedin.com/in/nachodiazg/) · [Portfolio](https://github.com/Nchodiaz)
